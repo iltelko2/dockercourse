@@ -1,4 +1,4 @@
-FROM amazoncorretto:8-jre
+FROM amazoncorretto:8-jdk
 
 EXPOSE 8080
 
