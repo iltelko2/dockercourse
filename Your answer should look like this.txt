@@ -1,0 +1,52 @@
+Your answer should look like this:
+Dockerfile:
+
+FROM ubuntu
+
+WORKDIR /myapp
+
+RUN apt update
+RUN apt install -y curl
+RUN curl -sL https://deb.nodesource.com/setup_16.x | bash
+RUN apt install -y nodejs
+
+COPY . .
+
+RUN npm install
+RUN npm run build
+RUN npm install -g serve
+
+CMD ["serve", "-s", "-l", "5001", "build"]
+
+// Command to build image and run the program
+docker build -t frontend .
+docker run -p 5001:5001 frontend
+
+
+
+
+
+
+
+
+
+
+
+
+One possible solution is this:
+Dockerfile
+FROM golang:1.24
+
+WORKDIR /myproject
+
+COPY . .
+
+RUN go build
+
+EXPOSE 8080
+
+CMD [ "./server" ]
+
+Commands:
+docker build -t backend .
+docker run -p 8080:8080 backend
